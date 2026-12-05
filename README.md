@@ -30,6 +30,22 @@ npm run build
 
 El resultado queda en `dist/`.
 
+### Con Docker (sin instalar Node)
+
+Solo se necesita Docker Desktop encendido.
+
+```bash
+docker compose up
+```
+
+Desarrollo con recarga en vivo en `http://localhost:4321`. Para probar la versión final, la misma que se publicaría (nginx sirviendo la página ya construida):
+
+```bash
+docker compose --profile prod up --build
+```
+
+Queda en `http://localhost:8080`.
+
 ## Estructura
 
 | Ruta | Contenido |

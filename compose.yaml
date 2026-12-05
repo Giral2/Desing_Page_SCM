@@ -1,0 +1,25 @@
+# docker compose up          -> desarrollo en http://localhost:4321 (recarga en vivo)
+# docker compose --profile prod up --build  -> versión final en http://localhost:8080
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "4321:4321"
+    volumes:
+      # Tu código local aparece dentro del contenedor: editas y se refresca.
+      - .:/app
+      # Volumen aparte para node_modules: así no pisa el de tu PC (Windows vs Linux).
+      - /app/node_modules
+    environment:
+      # En carpetas compartidas desde Windows, el sistema no avisa los cambios; esto fuerza a revisarlos.
+      - CHOKIDAR_USEPOLLING=true
+
+  prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8080:8080"
